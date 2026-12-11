@@ -1,0 +1,21 @@
+body {
+  background-color: #021838;
+  color: #F8FAFC;
+}
+
+.hero-bg {
+  background: linear-gradient(135deg, rgba(2, 24, 56, 0.94) 0%, rgba(7, 73, 162, 0.85) 55%, rgba(2, 24, 56, 0.96) 100%),
+              url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+}
+
+.glass-nav {
+  background: rgba(2, 24, 56, 0.90);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.text-gradient-brand {
+  background: linear-gradient(90deg, #30C5FF 0%, #7CE0FF 50%, #F2B830 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

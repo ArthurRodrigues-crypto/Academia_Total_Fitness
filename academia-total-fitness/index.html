@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academia Total Fitness | Padre Eustáquio, Itaúna - MG</title>
+  <meta name="description" content="Treine na Academia Total Fitness no Padre Eustáquio em Itaúna - MG. Musculação, acompanhamento personalizado e planos flexíveis. Agende sua aula experimental!" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              royal: '#0749A2',      // Azul principal do fundo da logo
+              deep: '#04295E',       // Azul escuro para contraste de fundo
+              darker: '#021838',     // Azul noturno profundo
+              card: '#093473',       // Azul para cards e superfícies
+              cyan: '#30C5FF',       // Azul claro vibrante ("TOTAL")
+              cyanHover: '#5AD2FF',  // Hover do azul claro
+              gold: '#F2B830',       // Amarelo dourado ("ACADEMIA", "FITNESS" e arco)
+              goldHover: '#FFD05B',  // Hover do amarelo
+            }
+          },
+          boxShadow: {
+            'cyan-glow': '0 0 25px rgba(48, 197, 255, 0.35)',
+            'gold-glow': '0 0 25px rgba(242, 184, 48, 0.3)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="antialiased selection:bg-brand-cyan selection:text-brand-darker">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-brand-cyan/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Oficial Vetorizada -->
+        <a href="#" class="flex items-center group py-1" aria-label="Academia Total Fitness - Início">
+          <svg viewBox="0 0 320 115" class="h-12 sm:h-14 w-auto drop-shadow-md transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+            <!-- Detalhe Azul Ciano Superior Esquerdo -->
+            <path d="M 8 18 Q 28 18 46 22 Q 32 34 26 42 Q 18 26 8 18 Z" fill="#30C5FF"/>
+            <!-- Arco Amarelo Dourado -->
+            <path d="M 24 108 C 20 55 42 14 148 16 C 85 24 44 45 24 108 Z" fill="#F2B830"/>
+            <!-- Texto ACADEMIA -->
+            <text x="58" y="47" fill="#F2B830" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="0.5">ACADEMIA</text>
+            <!-- Texto TOTAL em Itálico Forte -->
+            <text x="54" y="83" fill="#30C5FF" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-style="italic" font-size="43" letter-spacing="-1">TOTAL</text>
+            <!-- Texto FITNESS -->
+            <text x="72" y="106" fill="#F2B830" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="2.5">FITNESS</text>
+          </svg>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-blue-100">
+          <a href="#modalidades" class="hover:text-brand-cyan transition-colors">Modalidades</a>
+          <a href="#planos" class="hover:text-brand-cyan transition-colors">Planos</a>
+          <a href="#localizacao" class="hover:text-brand-cyan transition-colors">Localização e Horários</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center md:hidden">
+          <button id="mobile-menu-btn" class="p-2 text-blue-100 hover:text-brand-cyan focus:outline-none" aria-label="Abrir menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-darker border-b border-brand-cyan/20 px-4 pt-2 pb-5 space-y-3">
+      <a href="#modalidades" class="mobile-link block py-2 text-base font-medium text-blue-100 hover:text-brand-cyan">Modalidades</a>
+      <a href="#planos" class="mobile-link block py-2 text-base font-medium text-blue-100 hover:text-brand-cyan">Planos</a>
+      <a href="#localizacao" class="mobile-link block py-2 text-base font-medium text-blue-100 hover:text-brand-cyan">Localização e Horários</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-bg relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden border-b border-brand-cyan/15">
+    <div class="absolute top-1/4 -left-24 w-96 h-96 bg-brand-royal/40 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 right-0 w-80 h-80 bg-brand-cyan/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-white">
+            SUA EVOLUÇÃO COMEÇA NA <span class="text-gradient-brand">TOTAL FITNESS.</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-blue-100/90 max-w-2xl leading-relaxed">
+            Treine com estrutura completa, acompanhamento próximo e ambiente motivador no coração do <strong class="text-white">Padre Eustáquio, em Itaúna</strong>. Resultados reais para o seu objetivo.
+          </p>
+
+          <!-- CTA Centralizado -->
+          <div class="flex justify-center pt-2">
+            <a href="#agendar" class="inline-flex items-center justify-center gap-2 bg-brand-cyan hover:bg-brand-cyanHover text-brand-darker font-display font-extrabold text-base px-10 py-4 rounded-xl transition-all shadow-cyan-glow">
+              AGENDAR AULA GRÁTIS
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+          </div>
+
+          <!-- Quick Info Bar -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-brand-cyan/20">
+            <div class="flex items-start gap-3">
+              <div class="p-2 rounded-lg bg-brand-cyan/15 text-brand-cyan mt-0.5">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs text-blue-200/70 uppercase font-bold tracking-wider">Localização</p>
+                <p class="text-sm font-semibold text-white">R. Rubi, 357 - Padre Eustáquio</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="p-2 rounded-lg bg-brand-gold/15 text-brand-gold mt-0.5">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs text-blue-200/70 uppercase font-bold tracking-wider">Turnos</p>
+                <p class="text-sm font-semibold text-white">Manhã até 11h • Reabre às 13h</p>
+              </div>
+            </div>
+
+            <div class="col-span-2 sm:col-span-1 flex items-start gap-3">
+              <div class="p-2 rounded-lg bg-brand-cyan/15 text-brand-cyan mt-0.5">
+                <i data-lucide="phone-call" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs text-blue-200/70 uppercase font-bold tracking-wider">Atendimento</p>
+                <p class="text-sm font-semibold text-white">(37) 99934-8151</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Card (Quick Lead / Trial Class) -->
+        <div id="agendar" class="lg:col-span-5">
+          <div class="bg-brand-deep/95 border border-brand-cyan/30 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-gold via-brand-cyan to-brand-royal"></div>
+            
+            <div class="mb-6">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-gold">Treino Experimental</span>
+              <h2 class="font-display font-extrabold text-2xl text-white mt-1">Agende sua visita agora</h2>
+              <p class="text-sm text-blue-200/80 mt-1">Preencha rápido e fale direto com nossa equipe no WhatsApp.</p>
+            </div>
+
+            <form id="trial-form" class="space-y-4">
+              <div>
+                <label for="nome" class="block text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1.5">Seu Nome</label>
+                <input type="text" id="nome" required placeholder="Ex: João Silva" class="w-full bg-brand-darker/80 border border-brand-cyan/25 rounded-xl px-4 py-3 text-white placeholder-blue-300/40 focus:outline-none focus:border-brand-cyan transition-colors" />
+              </div>
+
+              <div>
+                <label for="objetivo" class="block text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1.5">Principal Objetivo</label>
+                <select id="objetivo" class="w-full bg-brand-darker/80 border border-brand-cyan/25 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-cyan transition-colors">
+                  <option value="Hipertrofia e Ganho de Massa">Hipertrofia e Ganho de Massa</option>
+                  <option value="Emagrecimento e Definição">Emagrecimento e Definição</option>
+                  <option value="Saúde, Condicionamento e Bem-estar">Saúde, Condicionamento e Bem-estar</option>
+                  <option value="Conhecer os planos da academia">Apenas conhecer os planos</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="turno" class="block text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1.5">Melhor Horário para Treinar</label>
+                <select id="turno" class="w-full bg-brand-darker/80 border border-brand-cyan/25 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-cyan transition-colors">
+                  <option value="Manhã (antes das 11:00)">Manhã (antes das 11:00)</option>
+                  <option value="Tarde (a partir das 13:00)">Tarde (a partir das 13:00)</option>
+                  <option value="Noite">Noite</option>
+                </select>
+              </div>
+
+              <button type="submit" class="w-full bg-brand-gold hover:bg-brand-goldHover text-brand-darker font-display font-extrabold py-4 rounded-xl transition-all flex items-center justify-center gap-2 shadow-gold-glow mt-2">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                SOLICITAR NO WHATSAPP
+              </button>
+            </form>
+
+            <p class="text-[11px] text-center text-blue-200/60 mt-4">
+              Sem compromisso • Resposta rápida pelo WhatsApp (37) 99934-8151
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MODALIDADES SECTION -->
+  <section id="modalidades" class="py-20 bg-brand-darker border-b border-brand-cyan/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-brand-gold font-bold text-sm uppercase tracking-widest">Treinos Completos</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2">
+          MODALIDADES PARA O SEU OBJETIVO
+        </h2>
+        <p class="text-blue-200/80 mt-3 text-base">
+          Seja para ganhar força, perder peso ou cuidar da saúde no dia a dia, temos a estrutura certa para você.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Modalidade 1 -->
+        <div class="group bg-brand-deep border border-brand-cyan/20 rounded-2xl overflow-hidden hover:border-brand-cyan/60 transition-all">
+          <div class="h-48 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80" alt="Musculação e Hipertrofia" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-deep via-brand-deep/30 to-transparent"></div>
+            <span class="absolute bottom-3 left-4 bg-brand-cyan text-brand-darker text-xs font-extrabold uppercase px-3 py-1 rounded-full">Força & Estética</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-extrabold text-xl text-white mb-2">Musculação & Hipertrofia</h3>
+            <p class="text-blue-200/80 text-sm leading-relaxed">
+              Aparelhos biomecânicos, pesos livres completos e séries periodizadas pelos nossos instrutores para ganho de massa muscular e definição.
+            </p>
+          </div>
+        </div>
+
+        <!-- Modalidade 2 -->
+        <div class="group bg-brand-deep border border-brand-cyan/20 rounded-2xl overflow-hidden hover:border-brand-gold/60 transition-all">
+          <div class="h-48 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=800&q=80" alt="Cardio e Emagrecimento" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-deep via-brand-deep/30 to-transparent"></div>
+            <span class="absolute bottom-3 left-4 bg-brand-gold text-brand-darker text-xs font-extrabold uppercase px-3 py-1 rounded-full">Queima Calórica</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-extrabold text-xl text-white mb-2">Cardio & Emagrecimento</h3>
+            <p class="text-blue-200/80 text-sm leading-relaxed">
+              Esteiras, bikes e circuitos metabólicos combinados com treino resistido para acelerar o metabolismo com segurança.
+            </p>
+          </div>
+        </div>
+
+        <!-- Modalidade 3 -->
+        <div class="group bg-brand-deep border border-brand-cyan/20 rounded-2xl overflow-hidden hover:border-brand-cyan/60 transition-all">
+          <div class="h-48 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80" alt="Condicionamento e Saúde" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-deep via-brand-deep/30 to-transparent"></div>
+            <span class="absolute bottom-3 left-4 bg-brand-royal border border-brand-cyan/40 text-white text-xs font-extrabold uppercase px-3 py-1 rounded-full">Qualidade de Vida</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-extrabold text-xl text-white mb-2">Condicionamento & Saúde</h3>
+            <p class="text-blue-200/80 text-sm leading-relaxed">
+              Treinos adaptados para iniciantes, fortalecimento articular, melhora postural e disposição física para todas as idades.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS / ESTRUTURA -->
+  <section id="diferenciais" class="py-20 bg-brand-deep border-b border-brand-cyan/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-brand-cyan font-bold text-sm uppercase tracking-widest">Por que escolher a Total Fitness</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2">
+          ESTRUTURA PENSADA PARA VOCÊ NÃO PARAR
+        </h2>
+        <p class="text-blue-200/80 mt-3 text-base">
+          Nada de treinar perdido. Aqui você tem suporte real desde o primeiro dia para alcançar sua melhor versão.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-brand-darker/80 border border-brand-cyan/20 hover:border-brand-cyan/60 rounded-2xl p-6 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center mb-5 group-hover:bg-brand-cyan group-hover:text-brand-darker transition-colors">
+            <i data-lucide="dumbbell" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Equipamentos Completos</h3>
+          <p class="text-sm text-blue-200/80 leading-relaxed">
+            Área completa de musculação, pesos livres e equipamentos cardiovasculares revisados para treinos seguros e eficientes.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-brand-darker/80 border border-brand-cyan/20 hover:border-brand-gold/60 rounded-2xl p-6 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-brand-gold/15 text-brand-gold flex items-center justify-center mb-5 group-hover:bg-brand-gold group-hover:text-brand-darker transition-colors">
+            <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Ficha Personalizada</h3>
+          <p class="text-sm text-blue-200/80 leading-relaxed">
+            Montagem de treino individualizada de acordo com seu nível, histórico e objetivo — seja hipertrofia, emagrecimento ou saúde.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-brand-darker/80 border border-brand-cyan/20 hover:border-brand-cyan/60 rounded-2xl p-6 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center mb-5 group-hover:bg-brand-cyan group-hover:text-brand-darker transition-colors">
+            <i data-lucide="users" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Atendimento Próximo</h3>
+          <p class="text-sm text-blue-200/80 leading-relaxed">
+            Instrutores presentes no salão corrigindo execução e motivando você a cada série, garantindo nota máxima dos alunos.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-brand-darker/80 border border-brand-cyan/20 hover:border-brand-gold/60 rounded-2xl p-6 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-brand-gold/15 text-brand-gold flex items-center justify-center mb-5 group-hover:bg-brand-gold group-hover:text-brand-darker transition-colors">
+            <i data-lucide="map-pinned" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Fácil Acesso no Bairro</h3>
+          <p class="text-sm text-blue-200/80 leading-relaxed">
+            Localizada na Rua Rubi, próximo à Av. Central e ao Mart Minas no Padre Eustáquio, facilitando sua rotina diária.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS E MATRÍCULA -->
+  <section id="planos" class="py-20 bg-brand-darker relative border-b border-brand-cyan/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-brand-gold font-bold text-sm uppercase tracking-widest">Investimento na sua saúde</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2">
+          ESCOLHA O MELHOR PLANO PARA VOCÊ
+        </h2>
+        <p class="text-blue-200/80 mt-3 text-base">
+          Sem burocracia. Consulte condições especiais para estudantes, casais e planos recorrentes diretamente no nosso WhatsApp.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto items-center">
+        
+        <!-- Plano Mensal -->
+        <div class="bg-brand-deep border border-brand-cyan/25 rounded-2xl p-8 flex flex-col justify-between h-full">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-200/70">Flexibilidade Total</span>
+            <h3 class="font-display font-extrabold text-2xl text-white mt-1">Plano Mensal</h3>
+            <p class="text-sm text-blue-200/75 mt-2">Ideal para começar hoje e conhecer nossa rotina sem fidelidade.</p>
+            
+            <div class="my-6 py-4 border-y border-brand-cyan/15">
+              <span class="text-xs text-blue-200/70 block">Acesso completo</span>
+              <span class="font-display font-black text-3xl text-white">Consulte Valor</span>
+            </div>
+
+            <ul class="space-y-3 text-sm text-blue-100 mb-8">
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                Acesso livre à musculação e cardio
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                Montagem de ficha de treino
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                Acompanhamento dos instrutores
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openWhatsAppPlan('Plano Mensal')" class="w-full py-3.5 px-5 rounded-xl bg-brand-royal/60 hover:bg-brand-royal text-white font-bold text-sm transition-colors border border-brand-cyan/30">
+            Consultar Plano Mensal
+          </button>
+        </div>
+
+        <!-- Plano Trimestral (Destaque) -->
+        <div class="bg-gradient-to-b from-brand-royal to-brand-deep border-2 border-brand-gold rounded-2xl p-8 flex flex-col justify-between relative shadow-gold-glow md:-translate-y-3">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-gold text-brand-darker text-xs font-display font-black uppercase tracking-wider px-4 py-1 rounded-full">
+            Mais Procurado
+          </div>
+
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-gold">Foco em Resultados</span>
+            <h3 class="font-display font-extrabold text-2xl text-white mt-1">Plano Trimestral</h3>
+            <p class="text-sm text-blue-100/90 mt-2">O tempo ideal para consolidar o hábito e ver evolução real no espelho.</p>
+            
+            <div class="my-6 py-4 border-y border-brand-gold/30">
+              <span class="text-xs text-brand-gold font-semibold block">Desconto especial no pacote</span>
+              <span class="font-display font-black text-3xl text-white">Condição Especial</span>
+            </div>
+
+            <ul class="space-y-3 text-sm text-white mb-8">
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-gold shrink-0"></i>
+                Tudo do Plano Mensal incluso
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-gold shrink-0"></i>
+                Reavaliação e troca de ficha periódica
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-gold shrink-0"></i>
+                Valor mensal reduzido
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-gold shrink-0"></i>
+                Isenção de taxa de matrícula*
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openWhatsAppPlan('Plano Trimestral')" class="w-full py-4 px-5 rounded-xl bg-brand-gold hover:bg-brand-goldHover text-brand-darker font-display font-extrabold text-sm transition-all shadow-lg">
+            QUERO O PLANO TRIMESTRAL
+          </button>
+        </div>
+
+        <!-- Plano Semestral / Anual -->
+        <div class="bg-brand-deep border border-brand-cyan/25 rounded-2xl p-8 flex flex-col justify-between h-full">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-cyan">Melhor Custo-Benefício</span>
+            <h3 class="font-display font-extrabold text-2xl text-white mt-1">Semestral / Anual</h3>
+            <p class="text-sm text-blue-200/75 mt-2">Para quem leva o treino a sério o ano inteiro com a menor mensalidade.</p>
+            
+            <div class="my-6 py-4 border-y border-brand-cyan/15">
+              <span class="text-xs text-blue-200/70 block">Economia máxima</span>
+              <span class="font-display font-black text-3xl text-white">Menor Parcela</span>
+            </div>
+
+            <ul class="space-y-3 text-sm text-blue-100 mb-8">
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                Acesso irrestrito em todos os horários
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                Periodização completa de treinos
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                Parcelamento facilitado no cartão
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openWhatsAppPlan('Plano Semestral/Anual')" class="w-full py-3.5 px-5 rounded-xl bg-brand-cyan hover:bg-brand-cyanHover text-brand-darker font-bold text-sm transition-colors">
+            Consultar Melhor Oferta
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES GOOGLE -->
+  <section id="avaliacoes" class="py-20 bg-brand-deep border-b border-brand-cyan/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-brand-gold font-bold text-sm uppercase tracking-widest">Reputação Comprovada</span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2">
+            QUEM TREINA AQUI RECOMENDA
+          </h2>
+        </div>
+
+        <div class="bg-brand-darker/90 border border-brand-gold/40 rounded-2xl px-6 py-4 flex items-center gap-4">
+          <div class="text-center">
+            <span class="font-display font-black text-3xl text-white block leading-none">5,0</span>
+            <div class="flex text-brand-gold mt-1">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+          </div>
+          <div class="border-l border-brand-cyan/20 pl-4">
+            <p class="text-sm font-bold text-white">Avaliação Máxima</p>
+            <p class="text-xs text-blue-200/80">Baseada em 30 avaliações no Google</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Review 1 -->
+        <div class="bg-brand-darker/75 border border-brand-cyan/20 rounded-2xl p-6">
+          <div class="flex items-center gap-1 text-brand-gold mb-3">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <p class="text-blue-100 text-sm leading-relaxed mb-5">
+            "Excelente academia no Padre Eustáquio! Atendimento muito atencioso dos instrutores, ambiente limpo, organizado e ótimo clima para treinar."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-brand-cyan/20 text-brand-cyan font-bold flex items-center justify-center text-sm">M</div>
+            <div>
+              <p class="text-sm font-bold text-white">Aluno Verificado</p>
+              <p class="text-xs text-blue-200/60">Avaliação no Google</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-brand-darker/75 border border-brand-cyan/20 rounded-2xl p-6">
+          <div class="flex items-center gap-1 text-brand-gold mb-3">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <p class="text-blue-100 text-sm leading-relaxed mb-5">
+            "Melhor custo-benefício de Itaúna. Os professores realmente acompanham a gente e ajudam a evoluir nos exercícios sem deixar ninguém na mão."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-brand-gold/20 text-brand-gold font-bold flex items-center justify-center text-sm">C</div>
+            <div>
+              <p class="text-sm font-bold text-white">Aluna Verificada</p>
+              <p class="text-xs text-blue-200/60">Avaliação no Google</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-brand-darker/75 border border-brand-cyan/20 rounded-2xl p-6">
+          <div class="flex items-center gap-1 text-brand-gold mb-3">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <p class="text-blue-100 text-sm leading-relaxed mb-5">
+            "Aparelhos ótimos, localização super prática perto da Av. Central e equipe nota 10. Recomendo demais para quem quer começar ou já treina!"
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-brand-cyan/20 text-brand-cyan font-bold flex items-center justify-center text-sm">R</div>
+            <div>
+              <p class="text-sm font-bold text-white">Aluno Verificado</p>
+              <p class="text-xs text-blue-200/60">Avaliação no Google</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO E HORÁRIOS -->
+  <section id="localizacao" class="py-20 bg-brand-darker">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-stretch">
+        
+        <!-- Info Column -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+          <div>
+            <span class="text-brand-cyan font-bold text-sm uppercase tracking-widest">Onde Estamos</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2">
+              VENHA TREINAR CONOSCO
+            </h2>
+            <p class="text-blue-200/80 mt-3 text-sm leading-relaxed">
+              Fácil acesso no bairro Padre Eustáquio, em Itaúna - MG. Venha fazer uma visita e conhecer nossa estrutura pessoalmente.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Endereço -->
+            <div class="bg-brand-deep border border-brand-cyan/20 rounded-xl p-5 flex items-start gap-4">
+              <div class="p-2.5 rounded-lg bg-brand-cyan/15 text-brand-cyan shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base">Endereço</h3>
+                <p class="text-sm text-blue-100 mt-1">R. Rubi, 357 - Padre Eustáquio</p>
+                <p class="text-sm text-blue-200/75">Itaúna - MG, CEP 35680-147</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Academia+Total+Fitness+R.+Rubi+357+Padre+Eustaquio+Itauna+MG" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-cyan hover:text-brand-gold mt-2.5">
+                  Abrir rotas no Google Maps <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Horários -->
+            <div class="bg-brand-deep border border-brand-cyan/20 rounded-xl p-5 flex items-start gap-4">
+              <div class="p-2.5 rounded-lg bg-brand-gold/15 text-brand-gold shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div class="w-full">
+                <h3 class="font-bold text-white text-base">Horário de Funcionamento</h3>
+                <div class="mt-2 space-y-1.5 text-sm">
+                  <div class="flex justify-between text-blue-100">
+                    <span>Segunda a Sexta (Manhã):</span>
+                    <span class="font-semibold text-white">06:00 às 11:00</span>
+                  </div>
+                  <div class="flex justify-between text-blue-100">
+                    <span>Segunda a Sexta (Tarde/Noite):</span>
+                    <span class="font-semibold text-white">13:00 às 21:30</span>
+                  </div>
+                  <div class="flex justify-between text-blue-200/60 text-xs pt-1 border-t border-brand-cyan/15">
+                    <span>Intervalo de almoço:</span>
+                    <span>11:00 às 13:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contato -->
+            <div class="bg-brand-deep border border-brand-cyan/20 rounded-xl p-5 flex items-start gap-4">
+              <div class="p-2.5 rounded-lg bg-brand-cyan/15 text-brand-cyan shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base">Telefone / WhatsApp</h3>
+                <p class="text-sm text-blue-100 mt-1">(37) 99934-8151</p>
+                <a href="https://wa.me/5537999348151?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Academia%20Total%20Fitness%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-gold hover:underline mt-2">
+                  Iniciar conversa no WhatsApp <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map Column -->
+        <div class="lg:col-span-7 min-h-[380px] rounded-2xl overflow-hidden border border-brand-cyan/25 bg-brand-deep relative">
+          <iframe 
+            title="Mapa Academia Total Fitness Itaúna"
+            src="https://maps.google.com/maps?q=R.%20Rubi,%20357%20-%20Padre%20Eust%C3%A1quio,%20Ita%C3%BAna%20-%20MG,%2035680-147&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+            class="w-full h-full min-h-[380px] border-0" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-darker border-t border-brand-cyan/20 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 320 115" class="h-11 w-auto" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 8 18 Q 28 18 46 22 Q 32 34 26 42 Q 18 26 8 18 Z" fill="#30C5FF"/>
+          <path d="M 24 108 C 20 55 42 14 148 16 C 85 24 44 45 24 108 Z" fill="#F2B830"/>
+          <text x="58" y="47" fill="#F2B830" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="0.5">ACADEMIA</text>
+          <text x="54" y="83" fill="#30C5FF" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-style="italic" font-size="43" letter-spacing="-1">TOTAL</text>
+          <text x="72" y="106" fill="#F2B830" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="2.5">FITNESS</text>
+        </svg>
+      </div>
+
+      <p class="text-xs text-blue-200/70 text-center sm:text-right">
+        © <span id="year"></span> Academia Total Fitness • R. Rubi, 357 - Padre Eustáquio, Itaúna - MG. Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/5537999348151?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20aula%20experimental%20na%20Academia%20Total%20Fitness." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white p-4 rounded-full shadow-2xl transition-transform hover:scale-110 flex items-center justify-center">
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </a>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
